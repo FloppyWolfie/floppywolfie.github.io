@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Přihlašovací stránka webu na GitHub Pages (vlastní úprava projektu). Je veřejná, proto tu není jméno rodiny.
+     Heslo neopustí prohlížeč: odvodí se z něj klíč, kterým sw.js rozšifruje stránky. Viz scripts/zasifrovat.mjs. -->
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Přihlášení · Rodinný web</title>
+  <style>
+    :root { --bg: #fbf8f2; --ink: #2b2620; --muted: #6e6153; --line: #e4ddd1; --accent: #8a5a2b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; padding: 16px; }
+    main { width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px; }
+    h1 { font: 400 1.7rem Georgia, 'Times New Roman', serif; color: #3b2e22; margin: 0 0 0.4rem; }
+    p { margin: 0.5rem 0; color: var(--muted); }
+    label { display: block; margin: 1.2rem 0 0.4rem; font-weight: 600; color: var(--ink); }
+    input { width: 100%; font: inherit; padding: 0.6rem 0.75rem; border: 1px solid #cfc5b6; border-radius: 8px; }
+    input:focus { outline: 2px solid #efb45f; border-color: #efb45f; }
+    button { margin-top: 0.9rem; width: 100%; font: inherit; font-weight: 600; padding: 0.65rem; border: 0; border-radius: 8px;
+      background: #3b2e22; color: #fbf3e6; cursor: pointer; }
+    button:hover { background: #5a4632; }
+    .ukaz { display: flex; gap: 0.5rem; align-items: center; margin: 0.6rem 0 0; font-weight: 400; color: var(--muted); }
+    .ukaz input { width: auto; }
+    .err { color: #b3261e; min-height: 1.4em; margin-top: 0.6rem; }
+    .small { font-size: 0.88rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rodinný web</h1>
+    <p>Tenhle web je jen pro rodinu a příbuzné.</p>
+    <form id="f" method="post">
+      <label for="jmeno">Jméno</label>
+      <input id="jmeno" name="jmeno" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus required />
+      <label for="heslo">Heslo</label>
+      <input id="heslo" name="heslo" type="password" autocomplete="current-password" required />
+      <label class="ukaz"><input type="checkbox" id="ukaz" /> Ukázat heslo</label>
+      <button type="submit">Přihlásit se</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </main>
+  <script src="/klice.js"></script>
+  <script src="/prihlaseni.js"></script>
+</body>
+</html>
